@@ -498,7 +498,7 @@ func (a *app) invoke(ctx context.Context, name string, o obj) (any, error) {
 	case "pin_status":
 		return pinStatus(), nil
 	case "pin":
-		return true, pinWindow("KitePlus LiveStream", o["on"] == true)
+		return true, pinWindow("KitePlus Pro X", o["on"] == true)
 	case "close_app":
 		go func() { time.Sleep(250 * time.Millisecond); a.once.Do(func() { close(a.stop) }) }()
 		return true, nil
@@ -694,7 +694,7 @@ func main() {
 	for {
 		select {
 		case <-a.stop:
-			closeWindow("KitePlus LiveStream")
+			closeWindow("KitePlus Pro X")
 			srv.Close()
 			return
 		case <-tick.C:

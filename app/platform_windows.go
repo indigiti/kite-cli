@@ -32,7 +32,7 @@ func hwnd(t string) uintptr {
 }
 func showError(s string) {
 	p, _ := syscall.UTF16PtrFromString(s)
-	t, _ := syscall.UTF16PtrFromString("KitePlus LiveStream")
+	t, _ := syscall.UTF16PtrFromString("KitePlus Pro X")
 	user32.NewProc("MessageBoxW").Call(0, uintptr(unsafe.Pointer(p)), uintptr(unsafe.Pointer(t)), 0x10)
 }
 
