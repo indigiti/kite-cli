@@ -32,3 +32,6 @@ All Go integration tests use the isolated Python mock CLI, never a live broker. 
 
 ## Smart Compact update
 Preserves KeepAwake backend. Adds single-row preset/quantity/product/type controls; hidden selects preserve existing broker bindings. Narrow windows wrap. Windows runtime not tested. Outer title bar unchanged.
+
+## Keyboard update
+B/S opens the existing BUY/SELL confirmation, Enter confirms and Esc cancels. 1/2/5/0 sets lot presets, +/- adjusts lots, F2/F3 focuses price/lots, Ctrl+P toggles pin, Ctrl+R refreshes. No shortcuts while typing, another dialog is open, the document is hidden or unfocused, or a key repeats. Enable/disable in Appearance; stored with appearance settings. No global shortcuts or direct order submission. Custom remapping and selected-order shortcuts are not included. Windows GUI/live validation remains pending.

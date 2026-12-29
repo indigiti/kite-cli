@@ -22,12 +22,12 @@ try:
   assert 'R 0.00' in page.locator('#liveInfo').inner_text(),page.locator('#liveInfo').inner_text()
   assert float(page.locator('#pnl').inner_text().replace(',',''))>750
   print('PASS startup, catalogue, chain, streamed depth, tick P&L and split',flush=True)
-  page.locator('#buy').click();page.wait_for_selector('#confirmTrade',state='visible');assert not (root/'mock-writes.jsonl').exists();page.locator('#dismiss').click();assert not (root/'mock-writes.jsonl').exists();print('PASS dry-run dismiss: no write',flush=True)
-  page.locator('#buy').click();page.wait_for_selector('#confirmTrade',state='visible');page.locator('#confirmTrade').press('Enter');page.wait_for_function("document.querySelector('#message').textContent.includes('TEST2')",timeout=20000);page.wait_for_function("!document.querySelector('#preview').open",timeout=20000);assert len((root/'mock-writes.jsonl').read_text().splitlines())==1;print('PASS confirmed mock order and order ID',flush=True)
+  page.keyboard.press('b');page.wait_for_selector('#confirmTrade',state='visible');assert not (root/'mock-writes.jsonl').exists();page.keyboard.press('Escape');assert not (root/'mock-writes.jsonl').exists();print('PASS dry-run dismiss: no write',flush=True)
+  page.keyboard.press('b');page.wait_for_selector('#confirmTrade',state='visible');page.locator('#confirmTrade').press('Enter');page.wait_for_function("document.querySelector('#message').textContent.includes('TEST2')",timeout=20000);page.wait_for_function("!document.querySelector('#preview').open",timeout=20000);assert len((root/'mock-writes.jsonl').read_text().splitlines())==1;print('PASS confirmed mock order and order ID',flush=True)
   page.locator('[data-tab=orders]').click();page.wait_for_function("document.querySelectorAll('#book tbody tr').length>=2",timeout=20000);before=page.locator('#book tbody tr').first.evaluate('(e)=>{e.dataset.testPreserve="yes";return e.dataset.testPreserve}');page.wait_for_timeout(1200);assert page.locator('#book tbody tr').first.get_attribute('data-test-preserve')=='yes';print('PASS incremental order rows',flush=True)
-  page.locator('#chargeBuy').click();page.wait_for_function("document.querySelector('#proStatus').textContent.includes('Estimate only')",timeout=20000);page.locator('#proClose').click()
+  assert page.locator('#chargeBuy').count()==0;assert page.locator('#chargeSell').count()==0
   page.locator('#basketOpen').click();page.get_by_role('button',name='Add current ticket').first.click();page.get_by_role('button',name='Prepare basket for explicit confirmation').click();page.wait_for_selector('#confirmTrade',state='visible');page.locator('#dismiss').click();assert len((root/'mock-writes.jsonl').read_text().splitlines())==1
-  print('PASS charge estimate and basket review without additional write',flush=True)
+  print('PASS removed charge controls and basket review without additional write',flush=True)
   assert not errors,errors
   browser.close()
 finally:
