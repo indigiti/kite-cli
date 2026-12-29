@@ -54,3 +54,6 @@ Compact (default), Full Pro and Mini are selectable in the header and persisted 
 - Re-enabled selected-contract broker snapshot fallback when live depth is absent or no longer updating. No simulated depth. Existing stale and contract identity guards retained; live depth age tracks actual tick arrival, not repaint time.
 - Broker depth failure is displayed explicitly. No broker write logic changed.
 - 44 Node tests and Windows x64 cross-compilation passed; actual Windows and live broker depth still need verification.
+
+## Aurora appearance update
+Appearance offers Aurora Glass (default), Precision Dark and AMOLED Black. Gradient intensity, ambient glow and radius are saved independently of existing density presets and workspace settings. Static opaque CSS gradients avoid backdrop blur. Depth quantities use a shared five-level scale. Existing saved section arrangement is retained; order entry, shortcuts and backend validation are unchanged. Position P&L sign colors use the existing broker/estimated values, not a new calculation. Windows x64 cross-compilation and 48 JavaScript tests passed; actual GUI/live trading validation is not included. Native WebView2 and external title bar removal remain pending.
