@@ -57,3 +57,6 @@ Compact (default), Full Pro and Mini are selectable in the header and persisted 
 
 ## Aurora appearance update
 Appearance offers Aurora Glass (default), Precision Dark and AMOLED Black. Gradient intensity, ambient glow and radius are saved independently of existing density presets and workspace settings. Static opaque CSS gradients avoid backdrop blur. Depth quantities use a shared five-level scale. Existing saved section arrangement is retained; order entry, shortcuts and backend validation are unchanged. Position P&L sign colors use the existing broker/estimated values, not a new calculation. Windows x64 cross-compilation and 48 JavaScript tests passed; actual GUI/live trading validation is not included. Native WebView2 and external title bar removal remain pending.
+
+### SVG header update
+All header actions use embedded SVG icons, including the current workspace selector and connection indicator. Click the blue workspace icon to select Full Pro, Compact or Mini Scalper in an accessible modal. Branding remains visible; tooltips and keyboard focus are retained. Existing workspace preferences, pin and trading shortcuts are unchanged. 51 JavaScript tests passed and Windows x64 cross-compile succeeded; actual Windows runtime and full backend tests not rerun.

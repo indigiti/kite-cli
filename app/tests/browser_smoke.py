@@ -17,7 +17,7 @@ try:
   browser=p.chromium.launch(executable_path='/usr/bin/chromium',args=['--no-sandbox']);page=browser.new_page(viewport={'width':500,'height':900});errors=[];page.on('pageerror',lambda e:errors.append(str(e)));page.goto(url)
   page.wait_for_function("document.querySelector('#state').dataset.status==='ok'",timeout=30000)
   page.wait_for_function("document.querySelector('#chain button:not(:disabled)')!==null",timeout=30000)
-  page.locator('#workspaceMode').select_option('full');page.locator('#chain .atm .ce').click();page.wait_for_function("document.querySelector('#depthStatus').textContent.startsWith('Live')",timeout=20000)
+  page.locator('#workspaceMode').click();page.locator('[data-workspace-choice=full]').click();page.locator('#chain .atm .ce').click();page.wait_for_function("document.querySelector('#depthStatus').textContent.startsWith('Live')",timeout=20000)
   page.wait_for_function("document.querySelector('#buy').disabled===false",timeout=20000)
   assert 'R 0.00' in page.locator('#liveInfo').inner_text(),page.locator('#liveInfo').inner_text()
   assert float(page.locator('#pnl').inner_text().replace(',',''))>750
