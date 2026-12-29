@@ -48,3 +48,9 @@ Compact (default), Full Pro and Mini are selectable in the header and persisted 
 - Go/CLI trading logic is unchanged; order confirmation and keyboard behaviour are retained.
 - Native WebView2 and removal of the external Edge title bar are NOT implemented in this build. The dependency download failed (DNS/network access unavailable). No unsupported frame manipulation is used.
 - Validation: 40/40 Node tests, Windows x64 cross-compilation, monitor geometry test, and the Pro charge/basket and archive tests passed. Full Go suite timed out at 45s; actual Windows runtime, GUI and live-account checks remain open. Unsigned release candidate.
+
+## Pro X DepthFix
+- Smart Compact and Full display selected-contract depth automatically; older compactDepth=false preferences no longer hide the section. The layers button collapses/expands depth, or switches Mini back to Compact.
+- Re-enabled selected-contract broker snapshot fallback when live depth is absent or no longer updating. No simulated depth. Existing stale and contract identity guards retained; live depth age tracks actual tick arrival, not repaint time.
+- Broker depth failure is displayed explicitly. No broker write logic changed.
+- 44 Node tests and Windows x64 cross-compilation passed; actual Windows and live broker depth still need verification.
