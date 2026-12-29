@@ -6,15 +6,10 @@ Date: 2026-12-29
 - SHA-256: 8e696d4b9b03c848410f82524368a62d0f5e4f6a0c4757911d9da7ab58288c59
 - Editable source: KitePlus-Pro-SmartCompact-source.zip
 - SHA-256: 981bba06c48d8588ded4d109d03c3f7c58692271984cce3fb4ef6964c27e2d9b
-- These artifacts exist outside GitHub; this manifest is not a GitHub binary release or a source import.
+- All 30 archive files imported unchanged under app/. Git blob hashes compared with original bytes: 30/30 matched. The EXE is not uploaded as a GitHub release.
 
-## Cumulative changes since ConfirmationFix
-- Pro: quick repricing, basket builder and sequential batch submission, bulk exit review and cleanup, eligible NRML linked GTT stop/target, local trade archive, P&L broker snapshot comparison, adaptive polling.
-- Pro Clean: remove visible buy/sell charge-estimate buttons; keep backend estimate capability.
-- KeepAwake: pin-linked Windows display/sleep prevention, release when unpinned or closed, embedded SVG header icons.
-- SmartCompact: left-aligned 1/2/5/10 lot presets, centered editable whole-number lots, right-aligned MIS/NRML and LMT/MKT/SL radios, conditional price and trigger inputs, wrap on narrow windows. Retain existing execution and Enter/Esc confirmation.
+## Evidence
+Archived SMART-COMPACT-TESTS.txt: 29/29 JavaScript tests. Previous local Windows x64 compilation. This import is not a new executable or a new live account test. The executable is unsigned. Browser test was blocked previously and contains a stale removed charge button selector. Full Windows runtime, fresh backend and GUI release gates remain pending until verified. See docs/PENDING.md and docs/REGRESSION-REGISTER.md.
 
-## Evidence and pending gates
-The archived SMART-COMPACT-TESTS.txt records 29/29 JavaScript tests passed. The local Windows x64 artifact exists. This manifest does not certify Windows runtime, live execution, or a fresh backend test run. The executable is unsigned.
-Pending: complete source import, CI and branch protection, native single title bar and monitor-aware Smart Screen Fit, full SVG conversion, VWAP/support-resistance alerts, external event-driven order updates, exact settlement P&L, automatic CLI installation completeness, native WebView2, signing and live Windows validation.
-Do not drop any cumulative requirement in AGENTS.md. Do not build from a stale source archive. Import and audit the exact source identified above before establishing a release branch. Future changes must be committed and checked by CI before distribution.
+## Baseline
+Keep AGENTS.md as the permanent cumulative requirements. See CHANGELOG.md for build history and docs/FLOW.md for exact workflow. The current shell is Edge plus localhost, not native WebView2. Missing-CLI auto installer not included in current baseline. Never use stale ZIPs for future changes.
