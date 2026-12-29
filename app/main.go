@@ -315,6 +315,7 @@ func chainRows(by map[string]obj, e, n, x string, spot float64, r int) ([]obj, e
 
 type app struct {
 	root, token, host string
+	windowTitle       string
 	cli               cli
 	cat               catalogue
 	mu                sync.Mutex
@@ -498,7 +499,9 @@ func (a *app) invoke(ctx context.Context, name string, o obj) (any, error) {
 	case "pin_status":
 		return pinStatus(), nil
 	case "pin":
-		return true, pinWindow("KitePlus Pro X", o["on"] == true)
+		return true, pinWindow(a.windowTitle, o["on"] == true)
+	case "fit_window":
+		return true, fitWindow(a.windowTitle)
 	case "close_app":
 		go func() { time.Sleep(250 * time.Millisecond); a.once.Do(func() { close(a.stop) }) }()
 		return true, nil
@@ -651,6 +654,7 @@ func (a *app) stream(w http.ResponseWriter, r *http.Request) {
 	}
 }
 func main() {
+	enableDPI()
 	defer releaseAwake()
 	root := filepath.Join(os.Getenv("LOCALAPPDATA"), "KitePlus")
 	if os.Getenv("LOCALAPPDATA") == "" {
@@ -683,18 +687,21 @@ func main() {
 			a.once.Do(func() { close(a.stop) })
 		}
 	}()
-	url := "http://" + a.host + "/" + a.token + "/"
+	tag := nonce()[:12]
+	a.windowTitle = "KitePlus Pro X · " + tag
+	url := "http://" + a.host + "/" + a.token + "/#" + tag
 	if e := launch(url, root, a.token); e != nil {
 		showError(e.Error())
 		return
 	}
+	startupFit(a.windowTitle, a.stop)
 	log.Print("LiveStream application started")
 	tick := time.NewTicker(15 * time.Second)
 	defer tick.Stop()
 	for {
 		select {
 		case <-a.stop:
-			closeWindow("KitePlus Pro X")
+			closeWindow(a.windowTitle)
 			srv.Close()
 			return
 		case <-tick.C:

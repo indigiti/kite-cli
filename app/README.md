@@ -38,3 +38,13 @@ B/S opens the existing BUY/SELL confirmation, Enter confirms and Esc cancels. 1/
 
 ## Pro X workspace redesign (phase 1)
 Compact (default), Full Pro and Mini are selectable in the header and persisted in appearance settings. The order ticket stays above market depth and retains all existing execution handlers, lot presets, B/S review and Enter/Esc confirmation. Compact offers optional depth via the layers icon; Full Pro shows depth; Mini hides chain and trade manager, with an explicit notice. Switch to Compact/Full to change contract or manage orders. Connection and unresolved-order notices remain accessible. Native window title lookup now matches the Pro X HTML title; Windows pin/close behavior needs runtime verification. The outer Edge title bar remains. No new broker functionality, native WebView2, true monitor-aware fit, global shortcuts, technical alerts or arbitrary section reordering in this phase. Browser smoke is blocked by the environment's localhost navigation restriction; full backend tests timed out. This is an unsigned Windows release candidate, not a live-certified release.
+
+
+## Pro X Desktop refinement (Edge-hosted)
+
+- Screen Fit: the Windows host clamps the window to its current monitor work area on startup, and via the header fit icon. Existing size is preserved if it fits; minimized/maximized windows are left alone. A random, non-authentication instance title targets the correct trading window. Windows DPI behaviour and Edge title matching still require actual Windows verification.
+- Appearance > Section arrangement: drag option chain, order entry, market depth and orders/positions; or use the up/down buttons. Order is validated and saved, with a reset. Live trading controls themselves are not draggable.
+- Embedded SVG action controls replace the main static and dynamic glyph buttons; text labels and existing radio/quantity controls remain.
+- Go/CLI trading logic is unchanged; order confirmation and keyboard behaviour are retained.
+- Native WebView2 and removal of the external Edge title bar are NOT implemented in this build. The dependency download failed (DNS/network access unavailable). No unsupported frame manipulation is used.
+- Validation: 40/40 Node tests, Windows x64 cross-compilation, monitor geometry test, and the Pro charge/basket and archive tests passed. Full Go suite timed out at 45s; actual Windows runtime, GUI and live-account checks remain open. Unsigned release candidate.
