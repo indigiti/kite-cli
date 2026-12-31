@@ -1,0 +1,184 @@
+TAP version 13
+# Subtest: ticket retains BUY/SELL and removes standalone charge controls and handlers
+ok 1 - ticket retains BUY/SELL and removes standalone charge controls and handlers
+  ---
+  duration_ms: 1.229094
+  type: 'test'
+  ...
+# Subtest: ticket controls retain broker values and appear in prescribed order
+ok 2 - ticket controls retain broker values and appear in prescribed order
+  ---
+  duration_ms: 1.242747
+  type: 'test'
+  ...
+# Subtest: radio mapping and integer lot guard retained in ticket
+ok 3 - radio mapping and integer lot guard retained in ticket
+  ---
+  duration_ms: 0.346796
+  type: 'test'
+  ...
+# Subtest: production entrypoint imports both helpers
+ok 4 - production entrypoint imports both helpers
+  ---
+  duration_ms: 3.416474
+  type: 'test'
+  ...
+# Subtest: buy preview
+ok 5 - buy preview
+  ---
+  duration_ms: 21.095752
+  type: 'test'
+  ...
+# Subtest: sell preview
+ok 6 - sell preview
+  ---
+  duration_ms: 0.329849
+  type: 'test'
+  ...
+# Subtest: modify shows new price
+ok 7 - modify shows new price
+  ---
+  duration_ms: 0.444907
+  type: 'test'
+  ...
+# Subtest: cancel and exit
+ok 8 - cancel and exit
+  ---
+  duration_ms: 0.532057
+  type: 'test'
+  ...
+# Subtest: malformed order fails closed
+ok 9 - malformed order fails closed
+  ---
+  duration_ms: 0.337235
+  type: 'test'
+  ...
+# Subtest: enter only when active and valid
+ok 10 - enter only when active and valid
+  ---
+  duration_ms: 0.279403
+  type: 'test'
+  ...
+# Subtest: long tick P&L
+ok 11 - long tick P&L
+  ---
+  duration_ms: 0.912698
+  type: 'test'
+  ...
+# Subtest: short tick P&L
+ok 12 - short tick P&L
+  ---
+  duration_ms: 0.188093
+  type: 'test'
+  ...
+# Subtest: closed position no tick required
+ok 13 - closed position no tick required
+  ---
+  duration_ms: 0.170544
+  type: 'test'
+  ...
+# Subtest: missing quote snapshot not fabricated
+ok 14 - missing quote snapshot not fabricated
+  ---
+  duration_ms: 0.111955
+  type: 'test'
+  ...
+# Subtest: inconsistent split hidden
+ok 15 - inconsistent split hidden
+  ---
+  duration_ms: 0.211098
+  type: 'test'
+  ...
+# Subtest: consistent split updated
+ok 16 - consistent split updated
+  ---
+  duration_ms: 0.103851
+  type: 'test'
+  ...
+# Subtest: pending quantity fallback
+ok 17 - pending quantity fallback
+  ---
+  duration_ms: 0.148697
+  type: 'test'
+  ...
+# Subtest: cancelled order not pending
+ok 18 - cancelled order not pending
+  ---
+  duration_ms: 0.083037
+  type: 'test'
+  ...
+# Subtest: coverage distinct product
+ok 19 - coverage distinct product
+  ---
+  duration_ms: 0.451044
+  type: 'test'
+  ...
+# Subtest: depth quote
+ok 20 - depth quote
+  ---
+  duration_ms: 0.472823
+  type: 'test'
+  ...
+# Subtest: estimated split from net average price when legacy fields misleading
+ok 21 - estimated split from net average price when legacy fields misleading
+  ---
+  duration_ms: 0.15106
+  type: 'test'
+  ...
+# Subtest: cashflow formula with multiplier
+ok 22 - cashflow formula with multiplier
+  ---
+  duration_ms: 0.089308
+  type: 'test'
+  ...
+# Subtest: broker exact snapshot totals and closed positions
+ok 23 - broker exact snapshot totals and closed positions
+  ---
+  duration_ms: 0.753676
+  type: 'test'
+  ...
+# Subtest: unknown or inconsistent broker split is unavailable
+ok 24 - unknown or inconsistent broker split is unavailable
+  ---
+  duration_ms: 0.175884
+  type: 'test'
+  ...
+# Subtest: malformed broker snapshot fails closed
+ok 25 - malformed broker snapshot fails closed
+  ---
+  duration_ms: 0.189409
+  type: 'test'
+  ...
+# Subtest: GTT preview shows both triggers and exact quantity
+ok 26 - GTT preview shows both triggers and exact quantity
+  ---
+  duration_ms: 0.897786
+  type: 'test'
+  ...
+# Subtest: GTT deletion is separate from position closure
+ok 27 - GTT deletion is separate from position closure
+  ---
+  duration_ms: 0.263049
+  type: 'test'
+  ...
+# Subtest: order polling interval follows pending status
+ok 28 - order polling interval follows pending status
+  ---
+  duration_ms: 0.162671
+  type: 'test'
+  ...
+# Subtest: order fingerprint ignores list order but detects partial fills
+ok 29 - order fingerprint ignores list order but detects partial fills
+  ---
+  duration_ms: 6.786234
+  type: 'test'
+  ...
+1..29
+# tests 29
+# suites 0
+# pass 29
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 162.776049

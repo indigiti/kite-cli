@@ -1,0 +1,316 @@
+TAP version 13
+# Subtest: theme defaults and legacy preference migration
+ok 1 - theme defaults and legacy preference migration
+  ---
+  duration_ms: 4.607919
+  type: 'test'
+  ...
+# Subtest: theme values clamp and preserve explicit zero
+ok 2 - theme values clamp and preserve explicit zero
+  ---
+  duration_ms: 0.286057
+  type: 'test'
+  ...
+# Subtest: theme preference preserves existing layout and shortcut configuration
+ok 3 - theme preference preserves existing layout and shortcut configuration
+  ---
+  duration_ms: 0.165013
+  type: 'test'
+  ...
+# Subtest: appearance controls exist once and themes use static CSS
+ok 4 - appearance controls exist once and themes use static CSS
+  ---
+  duration_ms: 2.01264
+  type: 'test'
+  ...
+# Subtest: ticket retains BUY/SELL and removes standalone charge controls and handlers
+ok 5 - ticket retains BUY/SELL and removes standalone charge controls and handlers
+  ---
+  duration_ms: 2.396199
+  type: 'test'
+  ...
+# Subtest: ticket controls retain broker values and appear in prescribed order
+ok 6 - ticket controls retain broker values and appear in prescribed order
+  ---
+  duration_ms: 3.908178
+  type: 'test'
+  ...
+# Subtest: radio mapping and integer lot guard retained in ticket
+ok 7 - radio mapping and integer lot guard retained in ticket
+  ---
+  duration_ms: 0.435881
+  type: 'test'
+  ...
+# Subtest: production entrypoint imports both helpers
+ok 8 - production entrypoint imports both helpers
+  ---
+  duration_ms: 19.757508
+  type: 'test'
+  ...
+# Subtest: buy preview
+ok 9 - buy preview
+  ---
+  duration_ms: 45.224301
+  type: 'test'
+  ...
+# Subtest: sell preview
+ok 10 - sell preview
+  ---
+  duration_ms: 0.499231
+  type: 'test'
+  ...
+# Subtest: modify shows new price
+ok 11 - modify shows new price
+  ---
+  duration_ms: 0.378939
+  type: 'test'
+  ...
+# Subtest: cancel and exit
+ok 12 - cancel and exit
+  ---
+  duration_ms: 0.55339
+  type: 'test'
+  ...
+# Subtest: malformed order fails closed
+ok 13 - malformed order fails closed
+  ---
+  duration_ms: 1.43699
+  type: 'test'
+  ...
+# Subtest: enter only when active and valid
+ok 14 - enter only when active and valid
+  ---
+  duration_ms: 0.224362
+  type: 'test'
+  ...
+# Subtest: compact mode does not hide depth including legacy false preferences
+ok 15 - compact mode does not hide depth including legacy false preferences
+  ---
+  duration_ms: 1.114805
+  type: 'test'
+  ...
+# Subtest: depth access works in mini by returning to compact
+ok 16 - depth access works in mini by returning to compact
+  ---
+  duration_ms: 3.532622
+  type: 'test'
+  ...
+# Subtest: snapshot fallback runs and selection requests depth
+ok 17 - snapshot fallback runs and selection requests depth
+  ---
+  duration_ms: 0.756072
+  type: 'test'
+  ...
+# Subtest: live depth age uses received tick time not redraw time
+ok 18 - live depth age uses received tick time not redraw time
+  ---
+  duration_ms: 0.887992
+  type: 'test'
+  ...
+# Subtest: layout order accepts only known unique IDs and restores omissions
+ok 19 - layout order accepts only known unique IDs and restores omissions
+  ---
+  duration_ms: 5.107279
+  type: 'test'
+  ...
+# Subtest: reorder preserves all sections and ignores invalid positions
+ok 20 - reorder preserves all sections and ignores invalid positions
+  ---
+  duration_ms: 2.52636
+  type: 'test'
+  ...
+# Subtest: appearance preserves layout and shortcuts
+ok 21 - appearance preserves layout and shortcuts
+  ---
+  duration_ms: 1.946853
+  type: 'test'
+  ...
+# Subtest: action glyphs use SVG icon mapping, price text remains text
+ok 22 - action glyphs use SVG icon mapping, price text remains text
+  ---
+  duration_ms: 0.289253
+  type: 'test'
+  ...
+# Subtest: native fit control and section list are present with one order ticket
+ok 23 - native fit control and section list are present with one order ticket
+  ---
+  duration_ms: 0.813744
+  type: 'test'
+  ...
+# Subtest: workspace icon maps each persistent mode and normalizes invalid mode
+ok 24 - workspace icon maps each persistent mode and normalizes invalid mode
+  ---
+  duration_ms: 3.789216
+  type: 'test'
+  ...
+# Subtest: toolbar uses SVG or embedded icon declarations with accessible labels and no dropdown
+ok 25 - toolbar uses SVG or embedded icon declarations with accessible labels and no dropdown
+  ---
+  duration_ms: 0.621018
+  type: 'test'
+  ...
+# Subtest: workspace chooser is a modal with three accessible choices and existing controls
+ok 26 - workspace chooser is a modal with three accessible choices and existing controls
+  ---
+  duration_ms: 0.232183
+  type: 'test'
+  ...
+# Subtest: long tick P&L
+ok 27 - long tick P&L
+  ---
+  duration_ms: 4.408352
+  type: 'test'
+  ...
+# Subtest: short tick P&L
+ok 28 - short tick P&L
+  ---
+  duration_ms: 0.176119
+  type: 'test'
+  ...
+# Subtest: closed position no tick required
+ok 29 - closed position no tick required
+  ---
+  duration_ms: 0.178565
+  type: 'test'
+  ...
+# Subtest: missing quote snapshot not fabricated
+ok 30 - missing quote snapshot not fabricated
+  ---
+  duration_ms: 0.184353
+  type: 'test'
+  ...
+# Subtest: inconsistent split hidden
+ok 31 - inconsistent split hidden
+  ---
+  duration_ms: 0.296549
+  type: 'test'
+  ...
+# Subtest: consistent split updated
+ok 32 - consistent split updated
+  ---
+  duration_ms: 0.119876
+  type: 'test'
+  ...
+# Subtest: pending quantity fallback
+ok 33 - pending quantity fallback
+  ---
+  duration_ms: 0.174665
+  type: 'test'
+  ...
+# Subtest: cancelled order not pending
+ok 34 - cancelled order not pending
+  ---
+  duration_ms: 0.087134
+  type: 'test'
+  ...
+# Subtest: coverage distinct product
+ok 35 - coverage distinct product
+  ---
+  duration_ms: 0.958203
+  type: 'test'
+  ...
+# Subtest: depth quote
+ok 36 - depth quote
+  ---
+  duration_ms: 0.524066
+  type: 'test'
+  ...
+# Subtest: estimated split from net average price when legacy fields misleading
+ok 37 - estimated split from net average price when legacy fields misleading
+  ---
+  duration_ms: 0.154567
+  type: 'test'
+  ...
+# Subtest: cashflow formula with multiplier
+ok 38 - cashflow formula with multiplier
+  ---
+  duration_ms: 0.694913
+  type: 'test'
+  ...
+# Subtest: broker exact snapshot totals and closed positions
+ok 39 - broker exact snapshot totals and closed positions
+  ---
+  duration_ms: 4.406648
+  type: 'test'
+  ...
+# Subtest: unknown or inconsistent broker split is unavailable
+ok 40 - unknown or inconsistent broker split is unavailable
+  ---
+  duration_ms: 0.325329
+  type: 'test'
+  ...
+# Subtest: malformed broker snapshot fails closed
+ok 41 - malformed broker snapshot fails closed
+  ---
+  duration_ms: 2.391759
+  type: 'test'
+  ...
+# Subtest: GTT preview shows both triggers and exact quantity
+ok 42 - GTT preview shows both triggers and exact quantity
+  ---
+  duration_ms: 4.620378
+  type: 'test'
+  ...
+# Subtest: GTT deletion is separate from position closure
+ok 43 - GTT deletion is separate from position closure
+  ---
+  duration_ms: 0.326866
+  type: 'test'
+  ...
+# Subtest: order polling interval follows pending status
+ok 44 - order polling interval follows pending status
+  ---
+  duration_ms: 0.199249
+  type: 'test'
+  ...
+# Subtest: order fingerprint ignores list order but detects partial fills
+ok 45 - order fingerprint ignores list order but detects partial fills
+  ---
+  duration_ms: 17.786365
+  type: 'test'
+  ...
+# Subtest: B/S open existing review actions only
+ok 46 - B/S open existing review actions only
+  ---
+  duration_ms: 5.897917
+  type: 'test'
+  ...
+# Subtest: typing, modal, lost focus and disabled shortcuts are blocked
+ok 47 - typing, modal, lost focus and disabled shortcuts are blocked
+  ---
+  duration_ms: 0.193109
+  type: 'test'
+  ...
+# Subtest: repeat, composition and modifiers blocked
+ok 48 - repeat, composition and modifiers blocked
+  ---
+  duration_ms: 0.210813
+  type: 'test'
+  ...
+# Subtest: lot presets and editing keys
+ok 49 - lot presets and editing keys
+  ---
+  duration_ms: 10.874091
+  type: 'test'
+  ...
+# Subtest: workspace preferences default safely and preserve existing settings
+ok 50 - workspace preferences default safely and preserve existing settings
+  ---
+  duration_ms: 3.94205
+  type: 'test'
+  ...
+# Subtest: workspace retains single ticket and moves depth below execution
+ok 51 - workspace retains single ticket and moves depth below execution
+  ---
+  duration_ms: 0.448469
+  type: 'test'
+  ...
+1..51
+# tests 51
+# suites 0
+# pass 51
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 751.428005

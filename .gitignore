@@ -1,0 +1,13 @@
+# Local runtime data / artifacts
+*.exe
+*.pfx
+*.p12
+*.key
+.env
+.env.*
+dist/
+node_modules/
+trade-history/
+*.log
+*.jsonl
+__pycache__/

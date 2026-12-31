@@ -1,0 +1,9 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';import {summarizeRequest,confirmationKey} from '../ui/confirm.mjs';
+const order={exchange:'NFO',tradingsymbol:'NIFTYTESTCE',transaction_type:'BUY',quantity:65,product:'MIS',order_type:'LIMIT',price:11.3};
+test('production entrypoint imports both helpers',()=>{let a=readFileSync(new URL('../ui/app.mjs',import.meta.url),'utf8');assert.match(a,/import\s*\{summarizeRequest,confirmationKey\}\s*from\s*["']\.\/confirm\.mjs["']/);assert.match(a,/const summary=summarizeRequest\(p\)/);});
+test('buy preview',()=>{let s=summarizeRequest({request:{...order,action:'place'}});assert.equal(s.title,'BUY · NIFTYTESTCE');assert.deepEqual(s.fields.find(x=>x[0]==='Premium before charges'),['Premium before charges','₹734.50']);});
+test('sell preview',()=>assert.equal(summarizeRequest({request:{...order,action:'place',transaction_type:'SELL'}}).side,'SELL'));
+test('modify shows new price',()=>assert.deepEqual(summarizeRequest({request:{action:'modify',order:{...order,order_id:'X'},new_quantity:130,new_price:12}}).fields.find(x=>x[0]==='Price'),['Price','₹12.00']));
+test('cancel and exit',()=>{assert.match(summarizeRequest({request:{action:'cancel',order}}).title,/CANCEL/);assert.match(summarizeRequest({request:{...order,action:'exit',position_before:65}}).title,/EXIT/)});
+test('malformed order fails closed',()=>assert.throws(()=>summarizeRequest({request:{action:'place'}})));
+test('enter only when active and valid',()=>{assert.equal(confirmationKey({key:'Enter'},true,false,true),true);for(const [e,a,b,v] of [[{key:'Enter',repeat:true},true,false,true],[{key:'Enter'},true,true,true],[{key:'Enter'},true,false,false],[{key:'Escape'},true,false,true]])assert.equal(confirmationKey(e,a,b,v),false)});

@@ -1,0 +1,4 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';import {normalize,workspaceMode} from '../ui/appearance.mjs';
+const html=readFileSync(new URL('../ui/index.html',import.meta.url),'utf8');
+test('workspace preferences default safely and preserve existing settings',()=>{assert.equal(normalize().workspace,'compact');assert.equal(normalize({workspace:'bad'}).workspace,'compact');for(const m of ['full','compact','mini'])assert.equal(workspaceMode(m),m);assert.equal(normalize({workspace:'mini',shortcutsEnabled:false,compactDepth:true}).shortcutsEnabled,false);assert.equal(normalize({compactDepth:true}).compactDepth,true);});
+test('workspace retains single ticket and moves depth below execution',()=>{for(const id of ['buy','sell','lots','depthPanel','workspaceMode','login','reviewTrade'])assert.equal(html.split(`id="${id}"`).length,2);assert.ok(html.indexOf('id="sell"')<html.indexOf('id="depthPanel"'));});
